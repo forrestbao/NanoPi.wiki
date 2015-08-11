@@ -1,5 +1,5 @@
 # Instruction to deploy binary images
-* [[FriendlyARM's images]]
+* [[FriendlyARM images]]
 
 # Instructions to building everything
 * [[Using Buildroot]]
