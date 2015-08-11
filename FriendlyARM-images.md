@@ -1,3 +1,5 @@
+This document describes how to deploy binary images from FriendlyARM on NanoPi
+
 # What You Need
 Before playing with your NanoPi, please get the following items ready:
 * NanoPi 
