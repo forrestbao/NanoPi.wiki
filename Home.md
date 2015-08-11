@@ -1,1 +1,1 @@
-Welcome to the NanoPi wiki!
+Instructions to building everything [[Using Buildroot]]
