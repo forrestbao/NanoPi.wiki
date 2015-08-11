@@ -8,7 +8,7 @@ Before playing with your NanoPi, please get the following items ready:
 * a host computer running Ubuntu and connected to the Internet
 
 # Preparing an Installation MicroSD Card
-### Get the SD card's device ID. 
+### Getting the SD card's device ID. 
 Insert your microSD card to your host (e.g., via a card reader) and immediately run
 ~~~~
 dmesg | tail
@@ -34,7 +34,7 @@ or
 ~~~~
 mount
 ~~~~
-### Program the MicroSD Card
+### Programming the MicroSD Card
 ~~~~
 git clone https://github.com/friendlyarm/sd-fuse_nanopi.git
 cd sd-fuse_nanopi
@@ -115,7 +115,7 @@ After saving and closing the file, restart the network:
 
 You do not need to redo this again after powering on NanoPi again. However, if you use the same MicroSD card to boot multiple NanoPi, the WiFi device ID will change into "wlan1", "wlan2" and etc. You can reset it to "wlan0" by deleting the content of the file `/etc/udev/rules.d/70-persistent-net.rules` and reboot your NanoPi.
 
-###Install Debian Packages
+###Installing Debian Packages
 Now, you can install packages via apt-get. You may change the repository server by editing `/etc/apt/sources.list`. A complete server list is at [http://www.debian.org/mirror/list]. Be sure to select the architecture with "armel".
 
 Also note that the root FS may be limited by partition given to it. So you may run out of space if you install too many package. 
