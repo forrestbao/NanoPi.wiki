@@ -3,7 +3,7 @@ This document describes how to deploy binary images from FriendlyARM on NanoPi
 # What You Need
 Before playing with your NanoPi, please get the following items ready:
 * NanoPi 
-* a microSD card/TF card (64MB+)
+* a microSD/microTF card (64MB+)
 * a microUSB cable
 * a host computer running Ubuntu and connected to the Internet
 
