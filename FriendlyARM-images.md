@@ -38,9 +38,9 @@ mount
 ~~~~
 git clone https://github.com/friendlyarm/sd-fuse_nanopi.git
 cd sd-fuse_nanopi
-sudo ./fusing.sh /dev/sdx
+sudo ./fusing.sh /dev/sdX MODE
 ~~~~
-where `/dev/sdX` is the device ID found in the step above for the microSD card. 
+where `/dev/sdX` is the device ID found in the step above for the microSD card and MODE is one of sd or sdhc depending on the type of card.
 
 # Using Debian Jessie 
 Insert the MicroSD card into the MicroSD slot of your NanoPi. Pay attention to the orientation of the MicroSD card. Connect NanoPi to a host via a MicroUSB cable and NanoPi will be automatically powered on. If you can see the blue LED blinking, your board is up and running. The default Linux distro that comes with the binary image is Debian 8 Jessie. 
@@ -121,4 +121,4 @@ Now, you can install packages via apt-get. You may change the repository server 
 Also note that the root FS may be limited by partition given to it. So you may run out of space if you install too many package. 
 
 # Known issues
-* The LCD will goes to blank screen (but the backlit is still on) after no activity on the terminal on the LCD for a while. The only way to wake it up is plugging a USB keyboard into the USB port of NanoPi and stat type something. 
+* The LCD will goes to blank screen (but the backlit is still on) after no activity on the terminal on the LCD for a while. The only way to wake it up is plugging a USB keyboard into the USB port of NanoPi and start to type something. To disable this behavior, you can add `consoleblank=0` to the kernel parameters in u-boot.
