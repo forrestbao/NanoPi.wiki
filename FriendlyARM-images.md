@@ -40,7 +40,7 @@ git clone https://github.com/friendlyarm/sd-fuse_nanopi.git
 cd sd-fuse_nanopi
 sudo ./fusing.sh /dev/sdX MODE
 ~~~~
-where `/dev/sdX` is the device ID found in the step above for the microSD card and MODE is one of sd or sdhc depending on the type of card.
+where `/dev/sdX` is the device ID found in the step above for the microSD card and `MODE` is one of sd or sdhc depending on the type of card.
 
 # Using Debian Jessie 
 Insert the MicroSD card into the MicroSD slot of your NanoPi. Pay attention to the orientation of the MicroSD card. Connect NanoPi to a host via a MicroUSB cable and NanoPi will be automatically powered on. If you can see the blue LED blinking, your board is up and running. The default Linux distro that comes with the binary image is Debian 8 Jessie. 
