@@ -121,4 +121,7 @@ Now, you can install packages via apt-get. You may change the repository server 
 Also note that the root FS may be limited by partition given to it. So you may run out of space if you install too many package. 
 
 # Known issues
-* The LCD will goes to blank screen (but the backlit is still on) after no activity on the terminal on the LCD for a while. The only way to wake it up is plugging a USB keyboard into the USB port of NanoPi and start to type something. To disable this behavior, you can add `consoleblank=0` to the kernel parameters in u-boot.
+* The LCD will goes to blank screen (but the backlit is still on) after no activity on the terminal on the LCD for a while. The only way to wake it up is plugging a USB keyboard into the USB port of NanoPi and start to type something. To disable this behavior, you can add `consoleblank=0` to the kernel parameters in u-boot or at runtime using the command:
+~~~
+TERM=linux setterm -blank 0 > /dev/tty0
+~~~
