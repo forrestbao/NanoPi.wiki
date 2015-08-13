@@ -33,12 +33,16 @@ This brings up the configuration menu.
 * Up/down buttons move the cursor.
 * Space bar toggles selection.
 * Tab or right/left buttons moves between commands.
-* Enter executes commands or enters submenu ----> options.
+* Enter executes commands or enters sub menu ---> options.
 
 #Configuration#
 Configuration options are generally entering a string value, selecting from a multiple choice block, or just selecting the option.
 
-Settings are shown how they are displayed in make menuconfig, and assume starting from the main menu.
+Settings are shown in their make menuconfig hierarchy.
+
+* Values in parenthesis are the values that should be selected or typed in that option setting.
+* [*] denotes that option should be selected.
+* A trailing "--->" indicates that option links to a sub menu.
 
 ##U-Boot##
 These are the necessary settings for Buildroot to compile U-Boot for the NanoPi, the rest of the options should be left blank, not selected or left unchanged.
@@ -60,4 +64,3 @@ These are the necessary settings for Buildroot to compile the Linux kernel for t
     * (https://github.com/friendlyarm/linux-4.x.y.git) URL of custom repository
     * (nanopi-v4.1.y) Custom repository version
     * (nanopi) Defconfig name
-
