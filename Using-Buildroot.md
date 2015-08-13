@@ -1,4 +1,4 @@
-#Using Buildroot#
+#Introduction#
 
 **Currently a work in progress**
 
@@ -22,3 +22,30 @@ Buildroot is a suite of tools for compiling a complete Linux based operating sys
         * Optional Packages
              * Config Interface: ncurses5 and ncurses5-dev.
              * Source Fetching: More than likely, you'll need all of them at some point.
+
+#Installation#
+After downloading the sources for Buildroot, use a terminal to change directories into the Buildroot source directory, from here run the command:
+
+    make menuconfig
+
+This brings up the configuration menu.
+
+* Up/down buttons move the cursor.
+* Space bar toggles selection.
+* Tab or right/left buttons moves between commands.
+* Enter executes commands or enters submenu ----> options.
+
+#Configuration#
+Configuration options are generally entering a string value, selecting from a multiple choice block, or just selecting the option.
+
+##U-Boot##
+These are the necessary settings for Buildroot to compile U-Boot for the NanoPi, the rest should be blank or not selected.
+
+* Bootloaders --->
+     * [*] U-Boot
+         * Build system(Legacy) --->
+         * (nanopi) U-Boot board name
+         * U-Boot Version (Custom Git repository)  --->
+         * (https://github.com/friendlyarm/uboot_nanopi.git) URL of custom repository  
+         * (nanopi) Custom repository version
+         * U-Boot binary format (u-boot.bin)  --->
