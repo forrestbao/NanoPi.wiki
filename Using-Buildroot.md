@@ -38,8 +38,10 @@ This brings up the configuration menu.
 #Configuration#
 Configuration options are generally entering a string value, selecting from a multiple choice block, or just selecting the option.
 
+Settings are shown how they are displayed in make menuconfig, and assume starting from the main menu.
+
 ##U-Boot##
-These are the necessary settings for Buildroot to compile U-Boot for the NanoPi, the rest should be blank or not selected.
+These are the necessary settings for Buildroot to compile U-Boot for the NanoPi, the rest of the options should be left blank, not selected or left unchanged.
 
 * Bootloaders --->
      * [*] U-Boot
@@ -49,3 +51,13 @@ These are the necessary settings for Buildroot to compile U-Boot for the NanoPi,
          * (https://github.com/friendlyarm/uboot_nanopi.git) URL of custom repository  
          * (nanopi) Custom repository version
          * U-Boot binary format (u-boot.bin)  --->
+
+##Kernel##
+These are the necessary settings for Buildroot to compile the Linux kernel for the NanoPi, the rest of the options should be blank, not selected or left unchanged.
+
+* [*] Linux Kernel
+    * Kernel version (Custom Git repository)  --->
+    * (https://github.com/friendlyarm/linux-4.x.y.git) URL of custom repository
+    * (nanopi-v4.1.y) Custom repository version
+    * (nanopi) Defconfig name
+
