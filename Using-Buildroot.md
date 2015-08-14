@@ -44,8 +44,61 @@ Settings are shown in their make menuconfig hierarchy.
 * [*] denotes that option should be selected.
 * A trailing "--->" indicates that option links to a sub menu.
 
+##Target Options##
+These options define the target architecture and as such are mostly dictated by the SoC, in this case s3c2451. For other processors you will need to verify these settings with the specifications of the chip.
+
+* Target options --->
+    * Target Architecture (ARM (little endian))  --->
+    * Target Binary Format (ELF)  --->
+    * Target Architecture Variant (arm926t)  --->
+    * Target ABI (EABI)  --->
+    * Floating point strategy (Soft float)  --->
+    * ARM instruction set (ARM)  --->
+
+##Build options##
+Here are some Buildroot configurations, the default values are good to use here for a basic build setup.
+
+##Toolchain##
+Options here define how the toolchain will be built. For the NanoPi 4.1.x kernel gcc 4.8 is the newest version that can be used. Some software packages will require specific settings here, such as C++, which is optional, if nothing you plan to install needs it. In Target Packages, it will often tell you, if you need a different C library or specific option to use that software.
+
+* Toolchain --->
+    * Kernel Headers (Linux 4.1.x kernel headers)  --->
+    * C library (glibc)  --->
+    * GCC compiler Version (gcc 4.8.x)  --->
+    * [*] Enable C++ support
+
+##System configuration##
+Here is some settings for the operating system you will build. You can change hostname and System banner to your desires. This set up will get you a single user (root) system, but here is where you can set up a users list, specific device handling, and other basic OS configuration if desired.
+
+* System configuration --->
+    * (buildroot) System hostname
+    * (Welcome to Buildroot) System banner
+    * Passwords encoding (sha-256)  --->
+    * Init system (BusyBox)  --->
+    * /dev management (Dynamic using mdev)  --->
+
+##Kernel##
+These are the necessary settings for Buildroot to compile the Linux kernel for the NanoPi, the rest of the options should be blank, not selected or left unchanged.
+
+* [*] Linux Kernel
+    * Kernel version (Custom Git repository)  --->
+    * (https://github.com/friendlyarm/linux-4.x.y.git) URL of custom repository
+    * (nanopi-v4.1.y) Custom repository version
+    * (nanopi) Defconfig name
+
+##Target Packages##
+This is the fun part, picking which applications will be compiled and installed for your OS. A handy trick here is type "/" and you can search. Some packages require other packages to be enabled, so may not be viewable until these requirements are met. Look in <buildroot>/package for a complete list of available software.
+
+##Filesystem images##
+Since the NanoPi has it's root file system on an SD card, there is no need to create a file system image. So we'll just create a tar.gz archive that can be extracted to an SD Card.
+
+* Filesystem images
+    * [*] tar the root filesystem
+        * Compression method (gzip)  --->
+
 ##U-Boot##
 These are the necessary settings for Buildroot to compile U-Boot for the NanoPi, the rest of the options should be left blank, not selected or left unchanged.
+
 
 * Bootloaders --->
      * [*] U-Boot
@@ -56,11 +109,9 @@ These are the necessary settings for Buildroot to compile U-Boot for the NanoPi,
          * (nanopi) Custom repository version
          * U-Boot binary format (u-boot.bin)  --->
 
-##Kernel##
-These are the necessary settings for Buildroot to compile the Linux kernel for the NanoPi, the rest of the options should be blank, not selected or left unchanged.
 
-* [*] Linux Kernel
-    * Kernel version (Custom Git repository)  --->
-    * (https://github.com/friendlyarm/linux-4.x.y.git) URL of custom repository
-    * (nanopi-v4.1.y) Custom repository version
-    * (nanopi) Defconfig name
+**Todo**
+
+* basic start up scripts
+* Wifi firmware
+* create and link NanoPi Buildroot configuration
