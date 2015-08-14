@@ -85,6 +85,7 @@ These are the necessary settings for Buildroot to compile the Linux kernel for t
     * (https://github.com/friendlyarm/linux-4.x.y.git) URL of custom repository
     * (nanopi-v4.1.y) Custom repository version
     * (nanopi) Defconfig name
+    * Kernel binary format (zImage)  --->
 
 ##Target Packages##
 This is the fun part, picking which applications will be compiled and installed for your OS. A handy trick here is type "/" and you can search. Some packages require other packages to be enabled, so may not be viewable until these requirements are met. Look in &lt;buildroot&gt;/package for a complete list of available software.
