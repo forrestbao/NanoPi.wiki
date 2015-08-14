@@ -87,7 +87,7 @@ These are the necessary settings for Buildroot to compile the Linux kernel for t
     * (nanopi) Defconfig name
 
 ##Target Packages##
-This is the fun part, picking which applications will be compiled and installed for your OS. A handy trick here is type "/" and you can search. Some packages require other packages to be enabled, so may not be viewable until these requirements are met. Look in <buildroot>/package for a complete list of available software.
+This is the fun part, picking which applications will be compiled and installed for your OS. A handy trick here is type "/" and you can search. Some packages require other packages to be enabled, so may not be viewable until these requirements are met. Look in &lt;buildroot&gt;/package for a complete list of available software.
 
 ##Filesystem images##
 Since the NanoPi has it's root file system on an SD card, there is no need to create a file system image. So we'll just create a tar.gz archive that can be extracted to an SD Card.
@@ -109,9 +109,36 @@ These are the necessary settings for Buildroot to compile U-Boot for the NanoPi,
          * (nanopi) Custom repository version
          * U-Boot binary format (u-boot.bin)  --->
 
+#Compiling#
+With the configuration done, it is now time to try and compile Buildroot. Exit the configuration utility saving when it asks. Then run:
+
+    make
+
+Depending on your computer, this may take a while, from 20 minutes to a couple hours on very old machines. At this point errors are generally due to missing requirements. Such as missing a source fetching utility, or necessary feature for compiling software. If this happens, install the missing software and run _make_ again.
+
+Upon successful completion, look in the &lt;buildroot&gt;/output/images folder, you should see zImage rootfs.tar.gz and u-boot.bin. You can now put these to an SD Card and test your setup.
+
+#Tips#
+* To start over and clean out the build environment run:
+
+          make clean
+
+* Buildroot can't "uninstall" packages you've selected, compiled and then deselected, with out running _make clean_ and starting over. If build times are an issue, it is a good idea to plan ahead here.
+
+* If you end up with multiple instances of Buildroot, you can save downloads, by configuring Build options -> Download dir to a common directory.
+
+* Configuration changes can be saved to &lt;buildroot&gt;/defconfig which you can rename to something more meaningful after saving:
+
+          make savedefconfig
+
+* When loading a config file, depending on your changes and the currently compiled state, you may need to run _make clean_ for all the new settings to take place. To load run:
+
+          make MyDefconfig
+
+* To show make options run:
+
+          make help
 
 **Todo**
 
-* basic start up scripts
-* Wifi firmware
-* create and link NanoPi Buildroot configuration
+* Create board files, and edit in br2_external to compile.
