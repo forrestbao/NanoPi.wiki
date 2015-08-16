@@ -26,7 +26,7 @@ Buildroot is a suite of tools for compiling a complete Linux based operating sys
              * Source Fetching: More than likely, you'll need all of them at some point.
 
 #Preconfigured Files#
-This is the easiest way to get up and running. Also the Bluetooth takes some extra software to upload the firmware, which has been packaged in. It is still worth while to look over the Manual Configuration, to get familiar with Buildroot. To get started run:
+This is the easiest way to get up and running. Also the Bluetooth takes some extra software to upload the firmware, which has been packaged in. There is also the necessary settings to get WiFi up and running. It is still worth while to look over the Manual Configuration, to get familiar with Buildroot. To get started run:
 
     mkdir br_nanopi
     cd br_nanopi
@@ -47,6 +47,14 @@ Once done, you can then compile it with:
     make
 
 Once finished, you will find u-boot.bin, zImage, and rootfs.tar.gz in buildroot/output/images you can now flash these to your SD card.
+
+Once you have booted your board, through the serial terminal, you'll need to login, username:root password is blank. To set up wifi, run:
+
+    wpa_passphrase "Your SSID" your_password >> /etc/wpa_supplicant.conf
+    ifdown wlan0 #If its been configured.
+    ifup wlan0 
+
+If all goes well, and your network has DHCP set up, you should get an IP address and be able to ping a location.
 
 Be sure to check the **Tips** section at the bottom of this page for some more info.
 
