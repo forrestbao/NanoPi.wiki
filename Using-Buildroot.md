@@ -16,6 +16,8 @@ Buildroot is a suite of tools for compiling a complete Linux based operating sys
     * Using Git: git clone git://git.buildroot.net/buildroot
         * git checkout tags/2015.05 (Unnecessary if you want the nightly build)
     * Direct download: [Buildroot 2015.05](http://buildroot.uclibc.org/downloads/buildroot-2015.05.tar.gz)
+* Preconfigured Buildroot files (Optional)
+    * [Buildroot NanoPi Configuration Files](https://github.com/jrspruitt/FriendlyARM_NanoPi_Buildroot_Ext.git)
 * Host computer dependencies
     * [Buildroot Requirements](http://buildroot.uclibc.org/downloads/manual/manual.html#requirement)
         * Mandatory Packages: Make sure all are installed on your system.
@@ -23,9 +25,36 @@ Buildroot is a suite of tools for compiling a complete Linux based operating sys
              * Config Interface: ncurses5 and ncurses5-dev.
              * Source Fetching: More than likely, you'll need all of them at some point.
 
-#Installation#
-After downloading the sources for Buildroot, use a terminal to change directories into the Buildroot source directory, from here run the command:
+#Preconfigured Files#
+This is the easiest way to get up and running. Also the Bluetooth takes some extra software to upload the firmware, which has been packaged in. It is still worth while to look over the Manual Configuration, to get familiar with Buildroot. To get started run:
 
+    mkdir br_nanopi
+    cd br_nanopi
+    git clone https://github.com/jrspruitt/FriendlyARM_NanoPi_Buildroot_Ext.git
+    git clone git://git.buildroot.net/buildroot
+    cd buildroot/
+
+This will have all your source code ready to go, so next we will set up Buildroot to use the NanoPi files.
+
+    make BR2_EXTERNAL=../FriendlyARM_NanoPi_Buildroot_Ext nanopi_defconfig
+
+Here we told Buildroot to include the NanoPi files, and use the provided configuration file. For further configuration, such as adding packages run:
+
+    make menuconfig
+
+Once done, you can then compile it with:
+
+    make
+
+Once finished, you will find u-boot.bin, zImage, and rootfs.tar.gz in buildroot/output/images you can now flash these to your SD card.
+
+Be sure to check the **Tips** section at the bottom of this page for some more info.
+
+#Manual Configuration#
+This method is not as easy as the Preconfigured, but not very hard either, and will quickly get you familiar with the menu and options of Buildroot, run:
+
+    git clone git://git.buildroot.net/buildroot
+    cd buildroot/
     make menuconfig
 
 This brings up the configuration menu.
@@ -139,7 +168,3 @@ Upon successful completion, look in the &lt;buildroot&gt;/output/images folder, 
 * To show make options run:
 
           make help
-
-**Todo**
-
-* Create board files, and edit in br2_external to compile.
