@@ -59,7 +59,9 @@ If all goes well, and your network has DHCP set up, you should get an IP address
 Be sure to check the **Tips** section at the bottom of this page for some more info.
 
 #Manual Configuration#
-This method is not as easy as the Preconfigured, but not very hard either, and will quickly get you familiar with the menu and options of Buildroot, run:
+This method is not as easy as the Preconfigured way, but not very hard either, and will quickly get you familiar with the menu and options of Buildroot. One precaution, unlike the Preconfigured method, this will only get the basic functionality working. The WiFi/Bluetooth especially require special files and start up scripts to get working, along with the Touchscreen driver having a patch applied so that it is functional. I would recommend at least looking over the [NanoPi Buildroot Files](https://github.com/jrspruitt/FriendlyARM_NanoPi_Buildroot_Ext.git) to see the additional steps taken and supporting files needed.
+
+To get started run:
 
     git clone git://git.buildroot.net/buildroot
     cd buildroot/
