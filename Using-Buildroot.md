@@ -156,7 +156,16 @@ With the configuration done, it is now time to try and compile Buildroot. Exit t
 
 Depending on your computer, this may take a while, from 20 minutes to a couple hours on very old machines. At this point errors are generally due to missing requirements. Such as missing a source fetching utility, or necessary feature for compiling software. If this happens, install the missing software and run _make_ again.
 
-Upon successful completion, look in the &lt;buildroot&gt;/output/images folder, you should see zImage rootfs.tar.gz and u-boot.bin. You can now put these to an SD Card and test your setup.
+Upon successful completion, look in the &lt;buildroot&gt;/output/images folder, you should see zImage, rootfs.tar.gz, and u-boot.bin. You can now put these to an SD Card and test your setup. It is recommended to use the fusing.sh script to configure the SD card, as the script will properly partition the SD card and install the boot loader automatically. Obtain the fusing.sh script by running:
+
+         git clone https://github.com/friendlyarm/sd-fuse_nanopi.git
+         cd sd-fuse_nanopi
+
+In the sd-fuse_nanopi directory, you will have to replace the zImage, rootfs.tar.gz, and u-boot.bin with the ones found in &lt;buildroot&gt;/output/images. Once these have been replaced, you can run the script with the following command:
+
+          ./fusing.sh /dev/sdx (replace the x with the letter assigned to your sd card)
+
+Refer to http://wiki.friendlyarm.com/wiki/index.php/NanoPi#Get_Started for more detailed instructions regarding the fusing script.
 
 #Tips#
 * To start over and clean out the build environment run:
