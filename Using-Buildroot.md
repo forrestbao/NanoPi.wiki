@@ -1,8 +1,8 @@
 #Introduction#
 
-**Currently a work in progress**
-
 Buildroot is a suite of tools for compiling a complete Linux based operating system, including bootloader, kernel and root file system. With a little configuration, it will stream line the process of creating an OS to your exacting specifications. This page will describe how to configure [Buildroot](http://buildroot.uclibc.org/) and compile everything, including bootloader, Linux kernel and root FS. 
+
+This extension package applies to NanoPi and NanoPi2, the main difference is the preconfigured defconfig file, the manual configuration section and SD Flashing procedure.
 
 ##Useful Links##
  * [Buildroot User Manual](http://buildroot.uclibc.org/downloads/manual/manual.html)
@@ -33,10 +33,17 @@ This is the easiest way to get up and running. Also the Bluetooth takes some ext
     git clone https://github.com/jrspruitt/FriendlyARM_NanoPi_Buildroot_Ext.git
     git clone git://git.buildroot.net/buildroot
     cd buildroot/
+    git checkout 2015.11.x
 
 This will have all your source code ready to go, so next we will set up Buildroot to use the NanoPi files.
 
+**NanoPi**
+
     make BR2_EXTERNAL=../FriendlyARM_NanoPi_Buildroot_Ext nanopi_defconfig
+
+**NanoPi2**
+
+    make BR2_EXTERNAL=../FriendlyARM_NanoPi_Buildroot_Ext nanopi2_defconfig
 
 Here we told Buildroot to include the NanoPi files, and use the provided configuration file. For further configuration, such as adding packages run:
 
@@ -65,6 +72,7 @@ To get started run:
 
     git clone git://git.buildroot.net/buildroot
     cd buildroot/
+    git checkout 2015.11.x
     make menuconfig
 
 This brings up the configuration menu.
@@ -86,6 +94,8 @@ Settings are shown in their make menuconfig hierarchy.
 ##Target Options##
 These options define the target architecture and as such are mostly dictated by the SoC, in this case s3c2451. For other processors you will need to verify these settings with the specifications of the chip.
 
+**NanoPi**
+
 * Target options --->
     * Target Architecture (ARM (little endian))  --->
     * Target Binary Format (ELF)  --->
@@ -94,16 +104,37 @@ These options define the target architecture and as such are mostly dictated by 
     * Floating point strategy (Soft float)  --->
     * ARM instruction set (ARM)  --->
 
+**NanoPi2**
+
+* Target options --->
+    * Target Architecture (ARM (little endian))  --->
+    * Target Binary Format (ELF)  --->
+    * Target Architecture Variant (cortex-A9)  --->
+    * Target ABI (EABIhf)  --->
+    * [*] Enable NEO SIMD extension support
+    * Floating point strategy (NEON)  --->
+    * ARM instruction set (ARM)  --->
+
 ##Build options##
 Here are some Buildroot configurations, the default values are good to use here for a basic build setup.
 
 ##Toolchain##
 Options here define how the toolchain will be built. For the NanoPi 4.1.x kernel gcc 4.8 is the newest version that can be used. Some software packages will require specific settings here, such as C++, which is optional, if nothing you plan to install needs it. In Target Packages, it will often tell you, if you need a different C library or specific option to use that software.
 
+**NanoPi**
+
 * Toolchain --->
     * Kernel Headers (Linux 4.1.x kernel headers)  --->
     * C library (glibc)  --->
     * GCC compiler Version (gcc 4.8.x)  --->
+    * [*] Enable C++ support
+
+**NanoPi2**
+
+* Toolchain --->
+    * Kernel Headers (Linux 3.4.x kernel headers)  --->
+    * C library (glibc)  --->
+    * GCC compiler Version (gcc 4.9.x)  --->
     * [*] Enable C++ support
 
 ##System configuration##
@@ -119,12 +150,23 @@ Here is some settings for the operating system you will build. You can change ho
 ##Kernel##
 These are the necessary settings for Buildroot to compile the Linux kernel for the NanoPi, the rest of the options should be blank, not selected or left unchanged.
 
+**NanoPi**
+
 * [*] Linux Kernel
     * Kernel version (Custom Git repository)  --->
     * (https://github.com/friendlyarm/linux-4.x.y.git) URL of custom repository
     * (nanopi-v4.1.y) Custom repository version
     * (nanopi) Defconfig name
     * Kernel binary format (zImage)  --->
+
+**NanoPi2**
+
+* [*] Linux Kernel
+    * Kernel version (Custom Git repository)  --->
+    * (https://github.com/friendlyarm/linux-3.4.y) URL of custom repository
+    * (s5p4418-nanopi2) Custom repository version
+    * (nanopi2_linux) Defconfig name
+    * Kernel binary format (uImage)  --->
 
 ##Target Packages##
 This is the fun part, picking which applications will be compiled and installed for your OS. A handy trick here is type "/" and you can search. Some packages require other packages to be enabled, so may not be viewable until these requirements are met. Look in &lt;buildroot&gt;/package for a complete list of available software.
@@ -139,6 +181,7 @@ Since the NanoPi has it's root file system on an SD card, there is no need to cr
 ##U-Boot##
 These are the necessary settings for Buildroot to compile U-Boot for the NanoPi, the rest of the options should be left blank, not selected or left unchanged.
 
+**NanoPi**
 
 * Bootloaders --->
      * [*] U-Boot
@@ -149,6 +192,17 @@ These are the necessary settings for Buildroot to compile U-Boot for the NanoPi,
          * (nanopi) Custom repository version
          * U-Boot binary format (u-boot.bin)  --->
 
+**NanoPi2**
+
+* Bootloaders --->
+     * [*] U-Boot
+         * Build system(Legacy) --->
+         * (s5p4418_nanopi2) U-Boot board name
+         * U-Boot Version (Custom Git repository)  --->
+         * (https://github.com/friendlyarm/uboot_nanopi2.git) URL of custom repository  
+         * (s5p4418-nanopi2) Custom repository version
+         * U-Boot binary format (u-boot.bin)  --->
+
 #Compiling#
 With the configuration done, it is now time to try and compile Buildroot. Exit the configuration utility saving when it asks. Then run:
 
@@ -156,7 +210,9 @@ With the configuration done, it is now time to try and compile Buildroot. Exit t
 
 Depending on your computer, this may take a while, from 20 minutes to a couple hours on very old machines. At this point errors are generally due to missing requirements. Such as missing a source fetching utility, or necessary feature for compiling software. If this happens, install the missing software and run _make_ again.
 
-Upon successful completion, look in the &lt;buildroot&gt;/output/images folder, you should see zImage, rootfs.tar.gz, and u-boot.bin. You can now put these to an SD Card and test your setup. It is recommended to use the fusing.sh script to configure the SD card, as the script will properly partition the SD card and install the boot loader automatically. Obtain the fusing.sh script by running:
+Upon successful completion, look in the &lt;buildroot&gt;/output/images folder, you should see zImage (NanoPi) or uImage (NanoPi2), rootfs.tar.gz, and u-boot.bin. You can now put these to an SD Card and test your setup. It is recommended to use the fusing.sh script to configure the SD card, as the script will properly partition the SD card and install the boot loader automatically. Obtain the fusing.sh script by running:
+
+**NanoPi**
 
          git clone https://github.com/friendlyarm/sd-fuse_nanopi.git
          cd sd-fuse_nanopi
@@ -167,6 +223,18 @@ In the sd-fuse_nanopi directory, you will have to replace the zImage, rootfs.tar
 
 Refer to http://wiki.friendlyarm.com/wiki/index.php/NanoPi#Get_Started for more detailed instructions regarding the fusing script.
 
+**NanoPi2**
+
+         git clone https://github.com/friendlyarm/sd-fuse_nanopi2
+         cd sd-fuse_nanopi2
+
+For flashing to the SD Card, I find it easier to just let it download Debian and install it, then copy the rootfs and uImage to the SD Card as needed.
+
+         sudo tar -xf /path/to/buildroot/output/image/rootfs.tar -C /path/to/SDCard/rootfs/
+         sudo cp /path/to/buildroot/output/images/uImage /path/to/SDCard/boot/uImage
+
+Optionally, /path/to/SDCard/boot/uImage is normally a symbolic link, you may wish to use a unique name for your uImage and recreate the link to point to it.
+
 #Tips#
 * To start over and clean out the build environment run:
 
@@ -176,7 +244,7 @@ Refer to http://wiki.friendlyarm.com/wiki/index.php/NanoPi#Get_Started for more 
 
 * If you end up with multiple instances of Buildroot, you can save downloads, by configuring Build options -> Download dir to a common directory.
 
-* Configuration changes can be saved to &lt;buildroot&gt;/defconfig which you can rename to something more meaningful after saving:
+* Configuration changes can be saved to the defconfig you initially loaded or you can also change the saved path in _Build options > Location to save buildroot config_, then run:
 
           make savedefconfig
 
